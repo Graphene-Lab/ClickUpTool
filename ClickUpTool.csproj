@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Configurations>Debug;Release;Test</Configurations>
+    <PackageId>Graphene.ClickUpTool</PackageId>
+    <Version>$([System.DateTime]::Now.ToString("1.yy.MM.dd"))</Version>
+    <Description>ClickUp agent tool with a compact capability catalog and on-demand operation schemas.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageRequireLicenseAcceptance>False</PackageRequireLicenseAcceptance>
+    <RepositoryUrl>https://github.com/Graphene-Lab/ClickUpTool</RepositoryUrl>
+    <PackageTags>agent;tool;clickup;tasks;project-management;llm;automation</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AIOrchestrator\AIOrchestrator.csproj" Condition="Exists('..\AIOrchestrator\AIOrchestrator.csproj')" />
+    <ProjectReference Include="..\ClickUpAPI\ClickUpApi.csproj" Condition="Exists('..\ClickUpAPI\ClickUpApi.csproj')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Graphene.AIOrchestrator" Version="1.*" />
+    <PackageReference Include="Graphene.ClickUpApi" Version="1.*" Condition="!Exists('..\ClickUpAPI\ClickUpApi.csproj')" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="tools\**\*.cs" />
+    <Compile Remove="ClickUpTool.Tests\**\*.cs" />
+    <EmbeddedResource Include="Generated\ClickUpOperationCatalog.g.json" LogicalName="ClickUpTool.OperationCatalog.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="NuGetPackageId" Value="Graphene.ClickUpTool" />
+    <AssemblyMetadata Include="NuGetPackageVersion" Value="$(Version)" />
+    <InternalsVisibleTo Include="ClickUpTool.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+</Project>
